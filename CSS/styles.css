@@ -1,0 +1,91 @@
+@font-face { 
+  font-family: 'MinhaFonte';
+  src: url('../fonte/AtkinsonHyperlegible-Regular.ttf')
+  format('truetype');
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(250, 235, 215);
+  font-family: sans-serif;
+  gap: 24px;
+  overflow-x: hidden;
+  font-family: 'MinhaFonte', sans-serif;
+}
+
+.livro, img {
+  position: relative;
+  width: 540px;
+  height: 540px;
+  perspective: 1500px;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Centraliza o livro aberto (duas páginas visíveis) */
+.livro.aberto {
+  transform: translateX(50%);
+}
+
+/* Centraliza a contracapa quando o livro termina de fechar */
+.livro.fechado-fim {
+  transform: translateX(100%);
+}
+
+.pagina {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  cursor: pointer;
+}
+
+.pagina.virada {
+  transform: rotateY(-180deg);
+}
+
+.frente,
+.verso {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  border-radius: 4px 12px 12px 4px;
+  color: #222;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.verso {
+  transform: rotateY(180deg);
+  border-radius: 12px 4px 4px 12px;
+}
+
+.controles button {
+  font-family: 'MinhaFonte', sans-serif;
+  padding: 15px 15px;
+  font-size: 25px;
+  cursor: pointer;
+  border: 3px solid rgb(253, 197, 123);
+  border-radius: 6px;
+  background: rgb(253, 197, 123);
+  transition: background-color 0.3s ease, color 0.3s ease; 
+}
+
+.controles button:hover {
+  background-color: rgb(250, 235, 215); /* Nova cor de fundo ao passar o cursor */
+  border: 3px solid rgb(253, 197, 123);            /* Nova cor do texto (opcional) */
+color: rgb(170, 104, 18);
+}
